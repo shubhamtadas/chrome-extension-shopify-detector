@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopify Detector</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@400;500;600&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 300px;
+      background: #0d1117;
+      color: #e2e8f0;
+      font-family: 'DM Sans', sans-serif;
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #1a1a2e, #0f3460);
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid #1e3a5f;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-icon {
+      width: 28px;
+      height: 28px;
+      filter: drop-shadow(0 0 8px #96BF4888);
+    }
+
+    .header-text {
+      flex: 1;
+    }
+
+    .header-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.5px;
+    }
+
+    .header-subtitle {
+      font-size: 10px;
+      color: #64748b;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .result-area {
+      padding: 22px 20px;
+    }
+
+    .result-card {
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: all 0.3s;
+    }
+
+    .result-card.shopify {
+      background: linear-gradient(135deg, #0d2818, #132a1a);
+      border: 1px solid #96BF4840;
+      box-shadow: 0 0 24px #96BF4818;
+    }
+
+    .result-card.not-shopify {
+      background: #161b26;
+      border: 1px solid #1e2d40;
+    }
+
+    .result-card.loading {
+      background: #161b26;
+      border: 1px solid #1e2d40;
+    }
+
+    .result-emoji {
+      font-size: 30px;
+      flex-shrink: 0;
+    }
+
+    .result-label {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .result-card.shopify .result-label { color: #96BF48; }
+    .result-card.not-shopify .result-label { color: #94a3b8; }
+    .result-card.loading .result-label { color: #64748b; }
+
+    .result-sub {
+      font-size: 11px;
+      color: #475569;
+      margin-top: 3px;
+    }
+
+    .signals {
+      margin-top: 14px;
+      background: #0d1117;
+      border-radius: 8px;
+      border: 1px solid #1e2d40;
+      overflow: hidden;
+    }
+
+    .signals-title {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #475569;
+      padding: 8px 12px 6px;
+      border-bottom: 1px solid #1e2d40;
+    }
+
+    .signal-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      font-size: 11px;
+      color: #64748b;
+      border-bottom: 1px solid #111827;
+    }
+    .signal-row:last-child { border-bottom: none; }
+
+    .signal-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .signal-dot.pass { background: #96BF48; box-shadow: 0 0 6px #96BF48; }
+    .signal-dot.fail { background: #334155; }
+
+    .signal-name { flex: 1; margin-left: 8px; }
+
+    .footer {
+      padding: 10px 20px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid #0f172a;
+    }
+
+    .footer-brand {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      color: #1e3a5f;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .footer-url {
+      font-size: 10px;
+      color: #1e3a5f;
+      max-width: 160px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <svg class="header-icon" viewBox="0 0 109.5 124.5" xmlns="http://www.w3.org/2000/svg">
+      <path d="M74.7,14.8c0,0-1.4,0.4-3.7,1.1c-0.4-1.3-1-2.8-1.8-4.4c-2.6-5-6.5-7.7-11.1-7.7c0,0,0,0,0,0
+        c-0.3,0-0.6,0-1,0.1c-0.1-0.2-0.3-0.3-0.4-0.5C54.8,1.2,52.5,0,49.7,0.1c-5.3,0.2-10.6,4-14.9,10.8
+        c-3.1,4.9-5.4,11-6.1,15.8c-6.2,1.9-10.6,3.3-10.7,3.3C15.1,31.5,15,31.6,15,33c-0.1,1-4.5,34.8-8.3,64.2L74.1,110
+        L109.5,103C109.5,103,74.7,15.3,74.7,14.8z M63.3,18.2c-2.9,0.9-6.1,1.9-9.4,2.9c0.9-3.5,2.7-7,4.8-9.3
+        C59.6,10.8,61.8,9.4,63.3,18.2z M58.1,3.9c0.9,0,1.7,0.2,2.4,0.7c-1.5,0.8-3,2-4.3,3.5c-3.5,3.8-6.2,9.7-7.1,15.3
+        c-2.7,0.8-5.3,1.6-7.8,2.4C43.4,17.2,50.4,4.1,58.1,3.9z M49.1,56.9c0.3,5.2,14.1,6.4,14.9,18.7c0.6,9.7-5.1,16.3-13.4,16.8
+        c-10,0.6-15.5-5.3-15.5-5.3l2.1-9c0,0,5.5,4.2,9.9,3.9c2.9-0.2,3.9-2.5,3.8-4.2c-0.4-6.8-11.6-6.4-12.4-17.6
+        C37.8,50.3,43.5,39.8,57.9,39c5.5-0.3,8.3,1,8.3,1L63,49.8c0,0-3.6-1.7-8-1.4C48.4,48.7,49,54.8,49.1,56.9z M67.5,17.5
+        c-1.2-8.1-6.6-12-10.5-12.2c1.5-1,3.2-1.5,5-1.5C65,3.8,68.1,7.4,67.5,17.5z" fill="#96BF48"/>
+    </svg>
+    <div class="header-text">
+      <div class="header-title">Shopify Detector</div>
+      <div class="header-subtitle">by StoreScope</div>
+    </div>
+  </div>
+
+  <div class="result-area">
+    <div class="result-card loading" id="resultCard">
+      <div class="result-emoji" id="resultEmoji">🔍</div>
+      <div>
+        <div class="result-label" id="resultLabel">Scanning...</div>
+        <div class="result-sub" id="resultSub">Analyzing page signals</div>
+      </div>
+    </div>
+
+    <div class="signals" id="signalsBox" style="display:none">
+      <div class="signals-title">Detection Signals</div>
+      <div class="signal-row">
+        <span class="signal-dot" id="sig-shopify-obj"></span>
+        <span class="signal-name">window.Shopify object</span>
+      </div>
+      <div class="signal-row">
+        <span class="signal-dot" id="sig-meta"></span>
+        <span class="signal-name">Meta generator tag</span>
+      </div>
+      <div class="signal-row">
+        <span class="signal-dot" id="sig-cdn"></span>
+        <span class="signal-name">Shopify CDN assets</span>
+      </div>
+      <div class="signal-row">
+        <span class="signal-dot" id="sig-globals"></span>
+        <span class="signal-name">Shopify global vars</span>
+      </div>
+      <div class="signal-row">
+        <span class="signal-dot" id="sig-domain"></span>
+        <span class="signal-name">.myshopify.com domain</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="footer-brand">StoreScope v1.0</span>
+    <span class="footer-url" id="footerUrl">—</span>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
